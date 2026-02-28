@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="loader-content">
+            <div class="loader-orbit">
+                <div class="orbit-ring"><div class="orbit-dot"></div></div>
+                <div class="orbit-ring"><div class="orbit-dot"></div></div>
+                <div class="orbit-ring"><div class="orbit-dot"></div></div>
+                <div class="sun-dot"></div>
+            </div>
+            <h1>Solar System</h1>
+            <p class="subtitle">Interactive 3D Explorer</p>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <p id="loading-status">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- WebGL Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Floating Labels -->
+    <div id="labels-container"></div>
+
+    <!-- Top Bar -->
+    <div id="top-bar">
+        <h2>Solar System</h2>
+        <span id="time-display">Year 0, Day 0 | Speed: 1.0x</span>
+    </div>
+
+    <!-- Planet List (Left) -->
+    <div id="planet-list"></div>
+
+    <!-- Info Panel (Right) -->
+    <div id="info-panel">
+        <button id="close-info">&times;</button>
+        <h2 id="info-name"></h2>
+        <div id="info-type"></div>
+        <p id="info-desc"></p>
+        <div id="info-details"></div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div id="controls">
+        <button id="btn-slower" title="Slow down (-)">&#x23EA;</button>
+        <button id="btn-pause" title="Pause (Space)">&#x23F8;</button>
+        <button id="btn-faster" title="Speed up (+)">&#x23E9;</button>
+        <input type="range" id="speed-slider" min="-1" max="2.7" step="0.01" value="0" title="Time scale">
+        <div class="separator"></div>
+        <label class="control-label">
+            <input type="checkbox" id="toggle-orbits" checked> Orbits
+        </label>
+        <label class="control-label">
+            <input type="checkbox" id="toggle-labels" checked> Labels
+        </label>
+        <div class="separator"></div>
+        <button id="btn-overview" title="Overview (H)">Overview</button>
+        <button id="btn-inner" title="Inner System">Inner</button>
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div id="keyboard-hints">
+        <kbd>0-9</kbd> Select body &nbsp;
+        <kbd>Space</kbd> Pause &nbsp;
+        <kbd>+/-</kbd> Speed<br>
+        <kbd>O</kbd> Orbits &nbsp;
+        <kbd>L</kbd> Labels &nbsp;
+        <kbd>H</kbd> Home &nbsp;
+        <kbd>Esc</kbd> Deselect
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
